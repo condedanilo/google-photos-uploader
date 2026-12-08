@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Canonical, tool-neutral instructions for AI coding agents (Claude Code, Google Antigravity, others). `CLAUDE.md` and `GEMINI.md` only point here; edit this file, not those.
+Canonical, tool-neutral instructions for AI coding agents. Claude Code and Google Antigravity both read this file directly; it is the only instructions file. See `docs/AGENT_SETUP.md`.
 
 ## Project overview
 
@@ -24,7 +24,7 @@ Canonical, tool-neutral instructions for AI coding agents (Claude Code, Google A
 
 ```bash
 uv sync --extra dev                      # install incl. dev deps
-uv run pytest                            # full test suite
+uv run pytest --no-cov -q                # full test suite (see Gotchas for the coverage gate)
 uv run pytest tests/unit/test_hasher.py -v   # single file
 uv run gphotos --help                    # run the CLI
 ```
@@ -42,7 +42,7 @@ No linter/formatter is configured in `pyproject.toml`; do not assume one.
 
 ## Gotchas
 
-- `pyproject.toml` sets `addopts = "--cov=uploader --cov=cli ..."` with `fail_under = 80`. Running a subset of tests (or even the full suite today, ~49% measured) exits non-zero on coverage even when all tests pass. Judge by the pass/fail count; use `-p no:cacheprovider --no-cov` to silence the gate.
+- `pyproject.toml` sets `addopts = "--cov=uploader --cov=cli ..."` with `fail_under = 80`. Running a subset of tests, or even the full suite (coverage is well below the 80% gate, about 49% when last measured), exits non-zero on coverage even when all tests pass. Judge by the pass/fail count; use `--no-cov` to silence the gate.
 - Linux HEIC needs system `libheif`; video transcoding needs `ffmpeg`.
 
 ## Security

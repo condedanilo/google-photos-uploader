@@ -59,8 +59,7 @@ uploader.toml
 *.dmg
 /dist/
 
-# AI agent local-only files (shared config under .claude/ and .agent/ is committed)
+# AI agent local-only files
 .claude/settings.local.json
+.claude/worktrees/
 CLAUDE.local.md
-.gemini/
-.agent/*.local.*
