@@ -58,3 +58,8 @@ uploader.toml
 *.exe
 *.dmg
 /dist/
+
+# AI agent local-only files
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
