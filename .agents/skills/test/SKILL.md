@@ -1,6 +1,6 @@
 ---
 name: test
-description: Run the gphotos-uploader test suite and report results
+description: Run the gphotos-uploader test suite and report results. Use when running tests or verifying code changes.
 ---
 
 1. Install dependencies: `uv sync --extra dev`
